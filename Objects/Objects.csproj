@@ -9,8 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Resources\" />
 	<EmbeddedResource Include="Resources\*.obj" />
+	<EmbeddedResource Include="Resources\*.dae" />
   </ItemGroup>
 
   <ItemGroup>

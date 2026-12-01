@@ -35,6 +35,8 @@ namespace Objects
             "Objects.Resources.Wolf_obj.obj",
             "Objects.Resources.cat.obj",
             "Objects.Resources.lamp.obj",
+            "Objects.Resources.spaceship.dae",
+            "Objects.Resources.cube.dae",
         ];
 
         private static readonly string[] ModelNames =
@@ -42,6 +44,8 @@ namespace Objects
             "Wolf (vn from file)",
             "Cat (no vn - computed)",
             "Lamp (no vn - computed)",
+            "Spaceship (COLLADA, normals from file)",
+            "Cube (COLLADA, no normals - computed)",
         ];
 
         private static GlObject[] models = [];
@@ -430,9 +434,7 @@ namespace Objects
             teapot = ObjResourceReader.CreateObjectFromResource(Gl, TeapotSource, face1Color);
 
             float[] modelColor = [0.85f, 0.85f, 0.85f, 1f];
-            models = ModelResources
-                .Select(resource => ObjResourceReader.CreateObjectFromResource(Gl, resource, modelColor))
-                .ToArray();
+            models = ModelResources.Select(resource => LoadModel(resource, modelColor)).ToArray();
 
             float[] tableColor = [System.Drawing.Color.Azure.R/256f,
                                   System.Drawing.Color.Azure.G/256f,
@@ -441,6 +443,13 @@ namespace Objects
             table = GlCube.CreateSquare(Gl, tableColor);
 
             glCubeRotating = GlCube.CreateCubeWithFaceColors(Gl, face1Color, face2Color, face3Color, face4Color, face5Color, face6Color);
+        }
+
+        private static GlObject LoadModel(string resourceName, float[] color)
+        {
+            return resourceName.EndsWith(".dae", StringComparison.OrdinalIgnoreCase)
+                ? ColladaResourceReader.CreateObjectFromResource(Gl, resourceName, color)
+                : ObjResourceReader.CreateObjectFromResource(Gl, resourceName, color);
         }
 
         private static void Window_Closing()
